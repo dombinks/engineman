@@ -7,15 +7,10 @@
 
 #include <vector>
 #include <string>
+#include "constants.h"
 
 namespace tagvalue
 {
-  typedef struct field
-  {
-    int tag;
-    std::string value;
-  } field;
-
   std::vector<field> parse(std::string);
 }
 

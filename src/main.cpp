@@ -5,6 +5,7 @@
 #include <iostream>
 
 #include "parser.h"
+#include "encoder.h"
 
 int main()
 {
@@ -31,6 +32,8 @@ int main()
   {
     std::cout << f.tag << " " << f.value << std::endl;
   }
+
+  std::cout << tagvalue::encode(out) << std::endl;
 
   return 0;
 }
