@@ -29,7 +29,7 @@ int parse_tag(std::string::iterator& it, const std::string::iterator& end)
 
 void next_field(std::string::iterator& it, const std::string::iterator& end)
 {
-  while (it != end && *it != '\x01')
+  while (it != end && *it != SOH)
     ++it;
 
   if (it != end)
@@ -53,7 +53,7 @@ std::vector<tagvalue::field> tagvalue::parse(std::string data)
 
     std::string value;
 
-    while (it != data.end() && *it != '\x01')
+    while (it != data.end() && *it != SOH)
     {
       value.push_back(*it++);
     }

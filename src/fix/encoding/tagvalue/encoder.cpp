@@ -13,7 +13,7 @@ std::string tagvalue::encode(const std::vector<field>& fields)
     out.append(std::to_string(field.tag));
     out.push_back('=');
     out += field.value;
-    out.push_back('\x01');;
+    out.push_back(SOH);;
   }
 
   return out;

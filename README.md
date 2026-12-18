@@ -1,6 +1,18 @@
 # engineman
 
-engineman is currently an experimental repo for building different parts of an
-FIX engine.
-The current focus is on implementing (part) of the tagvalue encoding standard.
-I then hope to look into supporting (concurrent) sessions for sending and receiving data.
+engineman is a WIP FIX engine, focusing on the tag=value encoding standard.
+The focus of this project is learning about the FIX protocol alongside C++,
+especially networking and concurrency.
+
+## To-do:
+- [x] Parse and encode tag=value messages
+- [ ] Add proper error handling for invalid / malformed tags
+- [ ] Add unit tests for parsing and encoding
+- [ ] Parse complete messages (into usable format)
+- [ ] Encode complete messages (easily)
+- [ ] Manage a session
+- [ ] Add logging
+- [ ] Add networking
+- [ ] Add concurrency
+- [ ] Optimize
+- [ ] Benchmark

@@ -7,6 +7,8 @@
 
 #include <string>
 
+#define SOH '\x01'
+
 namespace tagvalue
 {
   typedef struct field
