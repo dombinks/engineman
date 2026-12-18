@@ -4,8 +4,6 @@
 
 #include "parser.h"
 
-#include <iostream>
-
 int parse_tag(std::string::iterator& it, const std::string::iterator& end)
 {
   std::string tag;

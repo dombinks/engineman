@@ -9,7 +9,9 @@
 
 int main()
 {
-  std::string in = "3=C";
+  std::string in = "123=ABC";
+  in.push_back('\x01');
+  in.append("3=C");
   in.push_back('\x01');
   in.append("2=B");
   in.push_back('\x01');

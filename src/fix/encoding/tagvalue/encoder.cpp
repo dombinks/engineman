@@ -10,7 +10,7 @@ std::string tagvalue::encode(const std::vector<field>& fields)
 
   for (const field& field : fields)
   {
-    out.push_back('0' + field.tag);
+    out.append(std::to_string(field.tag));
     out.push_back('=');
     out += field.value;
     out.push_back('\x01');;
