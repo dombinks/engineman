@@ -2,6 +2,8 @@
 // Created by dom on 15/09/2026.
 //
 
+#include "spdlog/spdlog.h"
+
 #include "parser.h"
 
 int parse_tag(std::string::iterator& it, const std::string::iterator& end)
@@ -20,11 +22,14 @@ int parse_tag(std::string::iterator& it, const std::string::iterator& end)
     {
       (tag_num *= 10) += (c - '0');
     }
-
-    return tag_num;
+  }
+  else if (*it != '0' || ++it != end)
+  {
+    tag_num = -1;
+    spdlog::error("Unable to parse tag-value field");
   }
 
-  return -1;
+  return tag_num;
 }
 
 void next_field(std::string::iterator& it, const std::string::iterator& end)
