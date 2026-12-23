@@ -8,11 +8,12 @@
 
 int parse_tag(std::string::iterator& it, const std::string::iterator& end)
 {
-  std::string tag;
   int tag_num = 0;
 
   if (*it >= '1' && *it <= '9')
   {
+    std::string tag;
+
     while (it != end && *it >= '0' && *it <= '9')
     {
       tag.push_back(*it++);
@@ -26,7 +27,6 @@ int parse_tag(std::string::iterator& it, const std::string::iterator& end)
   else if (*it != '0' || ++it != end)
   {
     tag_num = -1;
-    spdlog::error("Unable to parse tag-value field");
   }
 
   return tag_num;
@@ -50,8 +50,9 @@ std::vector<tagvalue::field> tagvalue::parse(std::string data)
   for (std::string::iterator it = data.begin(); it != data.end();)
   {
     int tag = parse_tag(it, data.end());
-    if (tag == -1 || (it != data.end() && *it++ != '='))
+    if (tag == -1 || (it != data.end() && (*it++ != '=' || *it == SOH)))
     {
+      spdlog::error("Unable to parse tag-value field");
       next_field(it, data.end());
       continue;
     }

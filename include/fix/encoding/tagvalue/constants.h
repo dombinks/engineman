@@ -15,6 +15,10 @@ namespace tagvalue
   {
     int tag;
     std::string value;
+    auto operator==(const field& x) const
+    {
+      return tag == x.tag && value == x.value;
+    }
   } field;
 }
 

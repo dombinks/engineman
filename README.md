@@ -7,7 +7,7 @@ especially networking and concurrency.
 ## To-do:
 - [x] Parse and encode tag=value messages
 - [x] Add logging
-- [ ] Add unit tests for parsing and encoding
+- [x] Add unit tests for parsing and encoding
 - [ ] Add proper error handling for invalid / malformed tags
 - [ ] Parse complete messages (into usable format)
 - [ ] Encode complete messages (easily)
