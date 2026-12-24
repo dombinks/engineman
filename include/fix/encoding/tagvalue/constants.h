@@ -10,6 +10,11 @@
 #define SOH '\x01'
 #define SOH_STR "\x01"
 
+#define BEGIN_STRING 8
+#define BODY_LENGTH 9
+#define CHECKSUM 10
+#define MSG_TYPE 35
+
 namespace tagvalue
 {
   typedef struct field

@@ -3,7 +3,6 @@
 //
 
 #include "spdlog/spdlog.h"
-
 #include "parser.h"
 
 int parse_tag(std::string::iterator& it, const std::string::iterator& end)

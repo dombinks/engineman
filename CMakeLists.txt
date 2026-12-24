@@ -12,8 +12,10 @@ add_executable(engineman
         src/main.cpp
         src/fix/encoding/tagvalue/parser.cpp
         src/fix/encoding/tagvalue/encoder.cpp
+        src/fix/encoding/tagvalue/validate.cpp
         tests/fix/encoding/tagvalue/parser.tests.cpp
         tests/fix/encoding/tagvalue/encoder.tests.cpp
+        tests/fix/encoding/tagvalue/validate.tests.cpp
 )
 
 target_include_directories(engineman PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include/fix/encoding/tagvalue)
