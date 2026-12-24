@@ -8,6 +8,7 @@
 #include <string>
 
 #define SOH '\x01'
+#define SOH_STR "\x01"
 
 namespace tagvalue
 {

@@ -17,11 +17,11 @@ TEST_CASE("parser can parse valid fields", "[generators]")
   std::vector<tagvalue::field> expected;
   std::tie(input, expected) =
     GENERATE(table<std::string, std::vector<tagvalue::field>>({
-      std::make_tuple("1=A\x01", std::vector<tagvalue::field>{{1,  "A"}}),
-      std::make_tuple("2=B\x01", std::vector<tagvalue::field>{{2,  "B"}}),
-      std::make_tuple("3=C\x01", std::vector<tagvalue::field>{{3,  "C"}}),
-      std::make_tuple("123=ABC\x01", std::vector<tagvalue::field>{{123,  "ABC"}}),
-      std::make_tuple("1=A\x01""2=B\x01""3=C\x01""123=ABC\x01", std::vector<tagvalue::field>{
+      std::make_tuple("1=A" SOH_STR, std::vector<tagvalue::field>{{1,  "A"}}),
+      std::make_tuple("2=B" SOH_STR, std::vector<tagvalue::field>{{2,  "B"}}),
+      std::make_tuple("3=C" SOH_STR, std::vector<tagvalue::field>{{3,  "C"}}),
+      std::make_tuple("123=ABC" SOH_STR, std::vector<tagvalue::field>{{123,  "ABC"}}),
+      std::make_tuple("1=A" SOH_STR "2=B" SOH_STR "3=C" SOH_STR "123=ABC" SOH_STR, std::vector<tagvalue::field>{
         {1, "A"},
         {2, "B"},
         {3, "C"},
@@ -44,14 +44,14 @@ TEST_CASE("parser raises an error when parsing invalid tags", "[generators]") {
   spdlog::set_default_logger(test_logger);
 
   std::string input = GENERATE(values({
-      "1.0=A\x01",
-      "0.2=B\x01",
-      "03=C\x01",
-      "=D\x01",
-      "5=\x01",
-      "=\x01",
-      "\x01",
-      "\x01""\x01",
+      "1.0=A" SOH_STR,
+      "0.2=B" SOH_STR,
+      "03=C" SOH_STR,
+      "=D" SOH_STR,
+      "5=" SOH_STR,
+      "=" SOH_STR,
+      SOH_STR,
+      SOH_STR SOH_STR,
     }));
 
   std::vector<tagvalue::field> field_list = tagvalue::parse(input);

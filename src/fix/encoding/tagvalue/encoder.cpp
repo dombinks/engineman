@@ -4,6 +4,7 @@
 
 #include "encoder.h"
 
+// Parse a vector of tagvalue fields into a string of raw data
 std::string tagvalue::encode(const std::vector<field>& fields)
 {
   std::string out;

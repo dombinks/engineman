@@ -9,6 +9,7 @@ especially networking and concurrency.
 - [x] Add logging
 - [x] Add unit tests for parsing and encoding
 - [ ] Add proper error handling for invalid / malformed tags
+- [ ] Check tags are unique in session and application message fields
 - [ ] Parse complete messages (into usable format)
 - [ ] Encode complete messages (easily)
 - [ ] Manage a session

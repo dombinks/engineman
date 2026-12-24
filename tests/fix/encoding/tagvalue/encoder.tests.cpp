@@ -13,17 +13,17 @@ TEST_CASE("encoder can encode valid fields", "[generators]")
   std::string expected;
   std::tie(input, expected) =
     GENERATE(table<std::vector<tagvalue::field>, std::string>({
-      std::make_tuple(std::vector<tagvalue::field>{{1,  "A"}}, "1=A\x01"),
-      std::make_tuple(std::vector<tagvalue::field>{{2,  "B"}}, "2=B\x01"),
-      std::make_tuple(std::vector<tagvalue::field>{{3,  "C"}}, "3=C\x01"),
-      std::make_tuple(std::vector<tagvalue::field>{{123,  "ABC"}}, "123=ABC\x01"),
+      std::make_tuple(std::vector<tagvalue::field>{{1,  "A"}}, "1=A" SOH_STR),
+      std::make_tuple(std::vector<tagvalue::field>{{2,  "B"}}, "2=B" SOH_STR),
+      std::make_tuple(std::vector<tagvalue::field>{{3,  "C"}}, "3=C" SOH_STR),
+      std::make_tuple(std::vector<tagvalue::field>{{123,  "ABC"}}, "123=ABC" SOH_STR),
       std::make_tuple(std::vector<tagvalue::field>{
         {1, "A"},
         {2, "B"},
         {3, "C"},
         {123,  "ABC"}
       },
-      "1=A\x01""2=B\x01""3=C\x01""123=ABC\x01")
+      "1=A" SOH_STR "2=B" SOH_STR "3=C" SOH_STR "123=ABC" SOH_STR)
     }));
 
   std::string encoded = tagvalue::encode(input);
