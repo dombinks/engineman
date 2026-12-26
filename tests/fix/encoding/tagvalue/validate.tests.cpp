@@ -11,15 +11,15 @@ TEST_CASE("validate can validate valid fields", "[generators]")
   std::vector<tagvalue::field> input =
     GENERATE(values({
       std::vector<tagvalue::field>{
-        {8, "FIX.4.2"},
-        {9, "251"},
-        {35, "D"},
-        {10,  "127"}
+        {BEGIN_STRING, "FIX.4.2"},
+        {BODY_LENGTH, "251"},
+        {MSG_TYPE, "D"},
+        {CHECKSUM,  "127"}
       },
       std::vector<tagvalue::field>{
-        {8, "FIX.4.2"},
-        {9, "251"},
-        {35, "D"},
+        {BEGIN_STRING, "FIX.4.2"},
+        {BODY_LENGTH, "251"},
+        {MSG_TYPE, "D"},
         {49, "AFUNDMGR"},
         {56, "ABROKER"},
         {34, "2"},
@@ -41,7 +41,7 @@ TEST_CASE("validate can validate valid fields", "[generators]")
         {44, "15.75"},
         {15, "USD"},
         {59, "0"},
-        {10,  "127"}
+        {CHECKSUM,  "127"}
       }
     }));
 
@@ -56,28 +56,28 @@ TEST_CASE("validate can invalidate invalid fields", "[generators]")
   std::vector<tagvalue::field> input =
     GENERATE(values({
       std::vector<tagvalue::field>{
-        {9, "251"},
-        {35, "D"},
-        {10,  "127"}
+        {BODY_LENGTH, "251"},
+        {MSG_TYPE, "D"},
+        {CHECKSUM,  "127"}
       },
       std::vector<tagvalue::field>{
-        {8, "FIX.4.2"},
-        {35, "D"},
-        {10,  "127"}
+        {BEGIN_STRING, "FIX.4.2"},
+        {MSG_TYPE, "D"},
+        {CHECKSUM,  "127"}
       },
       std::vector<tagvalue::field>{
-        {8, "FIX.4.2"},
-        {9, "251"},
-        {10,  "127"}
+        {BEGIN_STRING, "FIX.4.2"},
+        {BODY_LENGTH, "251"},
+        {CHECKSUM,  "127"}
       },
       std::vector<tagvalue::field>{
-        {8, "FIX.4.2"},
-        {9, "251"},
-        {35, "D"}
+        {BEGIN_STRING, "FIX.4.2"},
+        {BODY_LENGTH, "251"},
+        {MSG_TYPE, "D"}
       },
       std::vector<tagvalue::field>{
-        {9, "251"},
-        {35, "D"},
+        {BODY_LENGTH, "251"},
+        {MSG_TYPE, "D"},
         {49, "AFUNDMGR"},
         {56, "ABROKER"},
         {34, "2"},
@@ -99,12 +99,12 @@ TEST_CASE("validate can invalidate invalid fields", "[generators]")
         {44, "15.75"},
         {15, "USD"},
         {59, "0"},
-        {10,  "127"}
+        {CHECKSUM,  "127"}
       },
       std::vector<tagvalue::field>{
-        {8, "FIX.4.2"},
-        {9, "251"},
-        {35, "D"},
+        {BEGIN_STRING, "FIX.4.2"},
+        {BODY_LENGTH, "251"},
+        {MSG_TYPE, "D"},
         {49, "AFUNDMGR"},
         {56, "ABROKER"},
         {34, "2"},
